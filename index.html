@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💘</title>
+  <style>
+    body {
+      font-family: "Times New Roman Bold", Times, serif;
+      text-align: center;
+      background-color: #FA8FD6;
+      padding-top: 50px;
+      transition: all 0.5s ease;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 15px;
+      cursor: pointer;
+    }
+    
+    .image-container {
+      display: none; 
+      justify-content: center; 
+      gap: 20px; 
+      margin-top: 20px;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 10px;
+    }
+    .final-message {
+        font-size: 40px;
+        color: white;
+        margin-top: 100px;
+        font-weight: bold;
+        padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mainContent">
+      <h1 id="question">Will you be my Valentine?</h1>
+
+      <button id="yesBtn" onclick="yesClicked()">YES</button>
+      <button id="noBtn" onclick="noClicked()">NO</button>
+
+      <br>
+
+      <div id="yesContainer" class="image-container">
+        <img src="yes.jpg" alt="Yes Image 1">
+        <img src="yes2.jpg" alt="Yes Image 2"> 
+        <img src="yes3.jpg" alt="Yes Image 3"> 
+      </div>
+
+      <div id="noContainer" class="image-container">
+        <img src="no.jpg" alt="No Image 1"> 
+        <img src="no2.jpg" alt="No Image 2">
+        <img src="no3.jpg" alt="No Image 3">  
+      </div>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+
+    function noClicked() {
+      noClickCount++;
+
+      if (noClickCount === 1) {
+        document.getElementById("question").innerText = "BABY PAI THAT IS THE WRONG CHOICE!";
+        document.getElementById("noContainer").style.display = "flex";
+        document.getElementById("yesContainer").style.display = "none";
+      } 
+      else if (noClickCount === 2) {
+        document.getElementById("question").innerText = "Now this is the CORRECT choice na ka!";
+        document.getElementById("noBtn").style.display = "none";
+        
+        document.getElementById("noContainer").style.display = "none";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div class="final-message">
+            North is very pleased to announce that he will be Pai's Valentine's Day! 💖
+            <br><br>
+            <img src="yes.jpg" style="width: 300px; border-radius: 20px;">
+        </div>
+      `;
+      document.body.style.backgroundColor = "#ff4d88";
+    }
+  </script>
+
+</body>
+</html>
